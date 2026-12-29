@@ -1,4 +1,4 @@
-const { neon } = require('@neondatabase/serverless');
+const { put } = require('@vercel/blob');
 
 module.exports = async function (req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -18,20 +18,29 @@ module.exports = async function (req, res) {
     const company = String(body.company || '').trim().slice(0, 200);
     const service = String(body.service || '').trim().slice(0, 120);
     const message = String(body.message || '').trim().slice(0, 10000);
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-    if (!name || !validEmail || !service || !message) {
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !service || !message) {
       return res.status(400).json({ error: 'Please complete all required fields with a valid email address.' });
     }
-    if (!process.env.DATABASE_URL) {
-      return res.status(503).json({ error: 'Enquiry service is temporarily unavailable.' });
+    if (!process.env.BLOB_READ_WRITE_TOKEN) {
+      return res.status(503).json({ error: 'Enquiry storage is temporarily unavailable.' });
     }
 
-    const sql = neon(process.env.DATABASE_URL);
-    await sql`INSERT INTO public.contact_enquiries (name, email, company, service, message)
-      VALUES (${name}, ${email}, ${company || null}, ${service}, ${message})`;
+    const record = {
+      name, email, company: company || null, service, message,
+      receivedAt: new Date().toISOString(),
+      source: 'CYRNEXIS website contact form',
+      status: 'new'
+    };
+    const key = 'enquiries/' + new Date().toISOString().replace(/[:.]/g, '-') + '-' + require('crypto').randomUUID() + '.json';
+    const saved = await put(key, JSON.stringify(record), {
+      access: 'private',
+      addRandomSuffix: false,
+      contentType: 'application/json',
+      token: process.env.BLOB_READ_WRITE_TOKEN
+    });
 
-    return res.status(201).json({ ok: true });
+    return res.status(201).json({ ok: true, id: saved.pathname });
   } catch (error) {
     console.error('Contact enquiry failed:', error && error.message);
     return res.status(500).json({ error: 'We could not save your enquiry. Please try again later.' });
