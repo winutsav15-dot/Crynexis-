@@ -25,12 +25,12 @@ module.exports = async function (req, res) {
     if (body.website) return res.status(200).json({ ok: true });
 
     const name = String(body.name || '').trim().slice(0, 160);
-    const email = String(body.email || '').trim().slice(0, 254);
+    const email = String(body.email || '').trim().slice(0, 254);\n    const phone = String(body.phone || '').trim().slice(0, 40);
     const company = String(body.company || '').trim().slice(0, 200);
     const service = String(body.service || '').trim().slice(0, 120);
     const message = String(body.message || '').trim().slice(0, 10000);
 
-    if (!name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !service || !message) {
+    if (!name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !/^[+0-9().\\s-]{7,40}$/.test(phone) || !service || !message) {
       return res.status(400).json({ error: 'Please complete all required fields with a valid email address.' });
     }
     if (!process.env.BLOB_READ_WRITE_TOKEN) {
@@ -38,7 +38,7 @@ module.exports = async function (req, res) {
     }
 
     const record = {
-      name, email, company: company || null, service, message,
+      name, email, phone, company: company || null, service, message,
       receivedAt: new Date().toISOString(),
       source: 'CYRNEXIS website contact form',
       status: 'new'
