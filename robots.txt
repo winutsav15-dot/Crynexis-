@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://crynexis-git-main-crynexis.vercel.app/sitemap.xml
+Sitemap: https://crynexis-inky.vercel.app/sitemap.xml
