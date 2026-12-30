@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
 
-# Search indexing is paused until legal and contact details are verified.
-Sitemap: https://cyrnexis-public-site.vercel.app/sitemap.xml
+Sitemap: https://crynexis-git-main-crynexis.vercel.app/sitemap.xml
