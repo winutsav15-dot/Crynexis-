@@ -25,13 +25,16 @@ module.exports = async function (req, res) {
     if (body.website) return res.status(200).json({ ok: true });
 
     const name = String(body.name || '').trim().slice(0, 160);
-    const email = String(body.email || '').trim().slice(0, 254);\n    const phone = String(body.phone || '').trim().slice(0, 40);
+    const email = String(body.email || '').trim().slice(0, 254);
+    const phone = String(body.phone || '').trim().slice(0, 40);
     const company = String(body.company || '').trim().slice(0, 200);
     const service = String(body.service || '').trim().slice(0, 120);
     const message = String(body.message || '').trim().slice(0, 10000);
 
-    if (!name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !/^[+0-9().\\s-]{7,40}$/.test(phone) || !service || !message) {
-      return res.status(400).json({ error: 'Please complete all required fields with a valid email address.' });
+    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const validPhone = /^\+?[0-9().\s-]{7,40}$/.test(phone);
+    if (!name || !validEmail || !validPhone || !service || !message) {
+      return res.status(400).json({ error: 'Please provide your name, a valid email address, contact number, service and message.' });
     }
     if (!process.env.BLOB_READ_WRITE_TOKEN) {
       return res.status(503).json({ error: 'Enquiry storage is temporarily unavailable.' });
@@ -60,40 +63,34 @@ module.exports = async function (req, res) {
       try {
         const transporter = nodemailer.createTransport({
           service: 'gmail',
-          auth: { user: gmailUser, pass: gmailPassword.replace(/\\s/g, '') }
+          auth: { user: gmailUser, pass: gmailPassword.replace(/\s/g, '') }
         });
-
-        const safeName = escapeHtml(name);
-        const safeEmail = escapeHtml(email);
-        const safeCompany = escapeHtml(company || 'Not provided');
-        const safeService = escapeHtml(service);
-        const safeMessage = escapeHtml(message).replace(/\\r?\\n/g, '<br>');
-
+        const safeMessage = escapeHtml(message).replace(/\r?\n/g, '<br>');
         await transporter.sendMail({
-          from: `CYRNEXIS Website <${gmailUser}>`,
+          from: 'CYRNEXIS Website <' + gmailUser + '>',
           to: enquiryTo,
           replyTo: email,
-          subject: `New CYRNEXIS enquiry: ${service}`,
+          subject: 'New CYRNEXIS enquiry: ' + service,
           text: [
             'New website enquiry',
-            `Name: ${name}`,
-            `Email: ${email}`,
-            `Company: ${company || 'Not provided'}`,
-            `Service: ${service}`,
+            'Name: ' + name,
+            'Email: ' + email,
+            'Contact number: ' + phone,
+            'Company: ' + (company || 'Not provided'),
+            'Service: ' + service,
             '',
             message,
             '',
-            `Saved enquiry: ${saved.pathname}`
-          ].join('\\n'),
-          html: `
-            <h2>New CYRNEXIS website enquiry</h2>
-            <p><strong>Name:</strong> ${safeName}</p>
-            <p><strong>Email:</strong> ${safeEmail}</p>
-            <p><strong>Company:</strong> ${safeCompany}</p>
-            <p><strong>Service:</strong> ${safeService}</p>
-            <p><strong>Message:</strong><br>${safeMessage}</p>
-            <p><strong>Stored record:</strong> ${escapeHtml(saved.pathname)}</p>
-          `
+            'Saved enquiry: ' + saved.pathname
+          ].join('\n'),
+          html: '<h2>New CYRNEXIS website enquiry</h2>' +
+            '<p><strong>Name:</strong> ' + escapeHtml(name) + '</p>' +
+            '<p><strong>Email:</strong> ' + escapeHtml(email) + '</p>' +
+            '<p><strong>Contact number:</strong> ' + escapeHtml(phone) + '</p>' +
+            '<p><strong>Company:</strong> ' + escapeHtml(company || 'Not provided') + '</p>' +
+            '<p><strong>Service:</strong> ' + escapeHtml(service) + '</p>' +
+            '<p><strong>Message:</strong><br>' + safeMessage + '</p>' +
+            '<p><strong>Stored record:</strong> ' + escapeHtml(saved.pathname) + '</p>'
         });
         emailNotification = 'sent';
       } catch (mailError) {
