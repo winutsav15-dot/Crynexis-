@@ -66,3 +66,23 @@ Global English-language B2B technology services. Primary conversion: qualified b
 
 ## Notes
 Search volume, keyword difficulty and CPC are not claimed because no paid data source was used. This file records a free-first strategy and the implemented page mapping.
+
+
+## Editorial expansion completed 31 December 2026
+The Insights library now includes 15 guides across managed IT, cybersecurity, cloud, DevOps, AI automation, identity, resilience and CRM operations. Six additional guides were added:
+- Outsourced IT support vs in-house IT
+- Cloud security best practices
+- AWS vs Azure for business workloads
+- Identity and access management checklist
+- Disaster recovery and business continuity
+- CRM automation and lead routing
+
+Article pages use Article structured data with the CYRNEXIS Editorial Team as the organisation-level author, publication/modification dates, canonical URLs, and contextual links to relevant service pages. Service landing pages use Service structured data. Structured data describes the page; it does not guarantee rich results or rankings.
+
+## Publication and indexing controls
+- The sitemap includes public service, insight and article URLs only.
+- Privacy, terms and cookie notices remain noindex drafts until the legal operator details, jurisdiction, actual data processing and cookie inventory have been verified.
+- The current canonical host is the deployed Vercel production alias. Replace it consistently across canonical tags, Open Graph URLs, robots.txt and sitemap if a verified custom domain is connected.
+- Confirm each page returns HTTP 200, has one canonical URL, and is accessible without client-side-only rendering.
+- Validate Article and Service JSON-LD with Google's Rich Results Test and Schema Markup Validator after deployment.
+- Submit the sitemap in Search Console and inspect representative URLs. Indexing and rankings are determined by search engines; publication is not a guarantee of indexing.
