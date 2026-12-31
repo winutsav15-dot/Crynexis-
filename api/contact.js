@@ -11,6 +11,26 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+function readBody(req) {
+  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+    return req.body;
+  }
+  const raw = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : String(req.body || '');
+  if (!raw) return {};
+  if (Buffer.byteLength(raw, 'utf8') > 20000) {
+    const error = new Error('Request is too large.');
+    error.statusCode = 413;
+    throw error;
+  }
+  try {
+    return JSON.parse(raw);
+  } catch {
+    const error = new Error('Invalid JSON request.');
+    error.statusCode = 400;
+    throw error;
+  }
+}
+
 module.exports = async function (req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -21,8 +41,15 @@ module.exports = async function (req, res) {
   }
 
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    if (body.website) return res.status(200).json({ ok: true });
+    const body = readBody(req);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return res.status(400).json({ error: 'Invalid enquiry data.' });
+    }
+
+    // Hidden honeypot: silently accept automated submissions without storing them.
+    if (String(body.website || '').trim()) {
+      return res.status(200).json({ ok: true });
+    }
 
     const name = String(body.name || '').trim().slice(0, 160);
     const email = String(body.email || '').trim().slice(0, 254);
@@ -36,6 +63,7 @@ module.exports = async function (req, res) {
     if (!name || !validEmail || !validPhone || !service || !message) {
       return res.status(400).json({ error: 'Please provide your name, a valid email address, contact number, service and message.' });
     }
+
     if (!process.env.BLOB_READ_WRITE_TOKEN) {
       return res.status(503).json({ error: 'Enquiry storage is temporarily unavailable.' });
     }
@@ -102,6 +130,11 @@ module.exports = async function (req, res) {
     return res.status(201).json({ ok: true, id: saved.pathname, emailNotification });
   } catch (error) {
     console.error('Contact enquiry failed:', error && error.message);
-    return res.status(500).json({ error: 'We could not save your enquiry. Please try again later.' });
+    const status = error && Number.isInteger(error.statusCode) ? error.statusCode : 500;
+    return res.status(status).json({
+      error: status === 400 ? 'Invalid JSON request.' :
+        status === 413 ? 'The enquiry is too large. Please shorten your message.' :
+        'We could not save your enquiry. Please try again later.'
+    });
   }
 };
