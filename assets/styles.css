@@ -151,3 +151,26 @@
  .nav-more-panel{position:static;box-shadow:none;border:0;border-left:1px solid rgba(113,183,181,.3);margin:10px 0 0 8px;padding:0 0 0 10px;background:transparent}
  .nav-more-panel a{padding:8px 0}
 }
+
+
+/* CYRNEXIS identity system v1 — electric blue / cyan / violet */
+:root{--teal:#16d8f2;--brand-blue:#2563ff;--brand-violet:#7c3aed;--brand-navy:#080f24;--brand-white:#f4f7ff}
+.brand-mark{display:none}.brand-logo{width:42px;height:42px;display:block;flex:0 0 auto}
+.brand small{color:#a9b8d8}
+.hero-v2{background:radial-gradient(ellipse at 76% 32%,rgba(68,65,190,.26),transparent 38%),radial-gradient(ellipse at 44% 90%,rgba(0,183,220,.10),transparent 40%),#080f24}
+.hero-v2 h1 em{background:linear-gradient(90deg,#18d9f2,#4b8cff 55%,#a36bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.visual-core{border-color:rgba(32,216,245,.55);background:linear-gradient(145deg,#15265a,#0b1630)}
+.core-mark{border:0;transform:none;color:transparent;background:linear-gradient(135deg,#16d8f2 5%,#2563ff 52%,#8b5cf6);clip-path:polygon(24% 0,76% 0,100% 25%,100% 75%,76% 100%,24% 100%,0 75%,0 25%);font-size:0;position:relative}
+.core-mark:after{content:'C';color:#081126;font-size:28px;font-weight:800;position:absolute;inset:0;display:grid;place-items:center}
+.visual-node span,.hero-assurance i{color:#20d8f5}
+.button-primary{background:linear-gradient(100deg,#16d8f2,#4d8bff);color:#071226}
+.button-primary:hover{background:linear-gradient(100deg,#6cecff,#8aaaff)}
+.eyebrow,.card-link,.text-link span{color:#16d8f2}
+.service-card-v2:hover{border-color:#4d8bff;box-shadow:0 15px 35px rgba(37,99,255,.12)}
+.service-symbol{color:#20d8f5}
+.capability-ribbon{background:#101a38;color:#dbe7ff;border-color:rgba(132,155,255,.18)}
+.approach-list>div>span,.approach-list>div>b{color:#20d8f5}
+.insight-band{background:linear-gradient(110deg,#101b3c,#1a1b52 60%,#24205f)}
+.cta-band-v2{background:linear-gradient(105deg,#123b74,#25358b 58%,#5032a0)}
+@media(max-width:800px){.hero-v2-layout{grid-template-columns:1fr}.hero-visual{height:390px;margin-top:-25px}.hero-v2-copy{padding-bottom:25px}}
+@media(max-width:540px){.hero-visual{transform:scale(.84);transform-origin:top center;margin-bottom:-45px}}
