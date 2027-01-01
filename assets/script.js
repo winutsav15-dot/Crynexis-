@@ -7,13 +7,29 @@ document.addEventListener('DOMContentLoaded', () => {
     link.setAttribute('aria-label', 'Insights and Blog');
   });
 
-  if (nav && !nav.querySelector('a[href="pricing.html"]')) {\n    const pricingLink = document.createElement('a');\n    pricingLink.href = 'pricing.html';\n    pricingLink.textContent = 'Pricing Plans';\n    const industriesLink = nav.querySelector('a[href="industries.html"]');\n    nav.insertBefore(pricingLink, industriesLink || nav.querySelector('.nav-cta') || null);\n  }\n\n  if (toggle && nav) {
+  if (nav) {
+    const menuItems = [
+      ['business-model.html', 'Business Model'],
+      ['how-we-work.html', 'How We Work'],
+      ['pricing.html', 'Pricing Plans']
+    ];
+    menuItems.forEach(([href, label]) => {
+      if (!nav.querySelector('a[href="' + href + '"]')) {
+        const link = document.createElement('a');
+        link.href = href;
+        link.textContent = label;
+        const cta = nav.querySelector('.nav-cta');
+        nav.insertBefore(link, cta || null);
+      }
+    });
+  }
+
+  if (toggle && nav) {
     toggle.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     });
-
     nav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         nav.classList.remove('open');
@@ -29,20 +45,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const form = document.querySelector('[data-contact-form]');
   if (!form) return;
-
   const status = form.querySelector('.form-status');
   const submit = form.querySelector('button[type="submit"]');
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-
     if (status) {
       status.textContent = 'Submitting your enquiry securely…';
       status.setAttribute('aria-busy', 'true');
     }
     if (submit) submit.disabled = true;
-
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -50,11 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
         body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
       });
       const result = await response.json().catch(() => ({}));
-
-      if (!response.ok || !result.ok) {
-        throw new Error(result.error || 'Submission failed. Please try again.');
-      }
-
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Submission failed. Please try again.');
       form.reset();
       if (status) status.textContent = 'Thank you. Your enquiry has been securely received.';
     } catch (error) {
