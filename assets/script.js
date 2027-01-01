@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.nav');
 
   document.querySelectorAll('a[href="insights.html"]').forEach(link => {
-    link.textContent = 'Insights & Blog';
+    link.textContent = 'Insights';
     link.setAttribute('aria-label', 'Insights and Blog');
   });
 
@@ -13,15 +13,24 @@ document.addEventListener('DOMContentLoaded', () => {
       ['how-we-work.html', 'How We Work'],
       ['pricing.html', 'Pricing Plans']
     ];
-    menuItems.forEach(([href, label]) => {
-      if (!nav.querySelector('a[href="' + href + '"]')) {
+    if (!nav.querySelector('.nav-more')) {
+      const details = document.createElement('details');
+      details.className = 'nav-more';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Company';
+      details.appendChild(summary);
+      const panel = document.createElement('div');
+      panel.className = 'nav-more-panel';
+      menuItems.forEach(([href, label]) => {
         const link = document.createElement('a');
         link.href = href;
         link.textContent = label;
-        const cta = nav.querySelector('.nav-cta');
-        nav.insertBefore(link, cta || null);
-      }
-    });
+        panel.appendChild(link);
+      });
+      details.appendChild(panel);
+      const cta = nav.querySelector('.nav-cta');
+      nav.insertBefore(details, cta || null);
+    }
   }
 
   if (toggle && nav) {
@@ -33,6 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
     nav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         nav.classList.remove('open');
+        const companyMenu = nav.querySelector('.nav-more');
+        if (companyMenu) companyMenu.open = false;
         toggle.setAttribute('aria-expanded', 'false');
         toggle.setAttribute('aria-label', 'Open navigation');
       });
