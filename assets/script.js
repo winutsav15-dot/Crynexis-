@@ -1,4 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.brand-mark').forEach(mark => {
+    const logo = document.createElement('img');
+    logo.className = 'brand-logo';
+    logo.src = 'assets/cyrnexis-mark.svg';
+    logo.alt = '';
+    logo.width = 42;
+    logo.height = 42;
+    mark.replaceWith(logo);
+  });
+
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
 
