@@ -2,6 +2,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
 
+  document.querySelectorAll('a[href="insights.html"]').forEach(link => {
+    link.textContent = 'Insights & Blog';
+    link.setAttribute('aria-label', 'Insights and Blog');
+  });
+
   if (toggle && nav) {
     toggle.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
