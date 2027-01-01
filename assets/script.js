@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     link.setAttribute('aria-label', 'Insights and Blog');
   });
 
-  if (toggle && nav) {
+  if (nav && !nav.querySelector('a[href="pricing.html"]')) {\n    const pricingLink = document.createElement('a');\n    pricingLink.href = 'pricing.html';\n    pricingLink.textContent = 'Pricing Plans';\n    const industriesLink = nav.querySelector('a[href="industries.html"]');\n    nav.insertBefore(pricingLink, industriesLink || nav.querySelector('.nav-cta') || null);\n  }\n\n  if (toggle && nav) {
     toggle.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
