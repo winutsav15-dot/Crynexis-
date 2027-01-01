@@ -360,3 +360,61 @@ body{overflow-x:hidden;background:var(--brand-paper);color:var(--brand-ink)}
  .footer-top{grid-template-columns:1fr 1fr;gap:26px 18px}
  .footer-bottom{font-size:8px}
 }
+
+/* CYRNEXIS responsive layout reset — 2027.01 */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.container{width:min(1200px,calc(100% - 64px));margin-left:auto;margin-right:auto}
+.site-header{width:100%;height:76px;padding-left:max(32px,calc((100% - 1200px)/2));padding-right:max(32px,calc((100% - 1200px)/2))}
+.site-header .nav{display:flex;align-items:center;gap:clamp(14px,1.8vw,26px);font-size:12px}
+.hero-v2{min-height:0;padding:70px 0 0}
+.hero-v2-layout.container{width:min(1200px,calc(100% - 64px));display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:50px;align-items:center;min-height:570px}
+.hero-v2-copy{width:100%;max-width:680px;min-width:0;padding:30px 0 50px}
+.hero-v2 h1{font-size:clamp(50px,5.6vw,78px);line-height:1.04;letter-spacing:-.06em;max-width:680px;overflow-wrap:normal}
+.hero-v2 h1 em{display:block}
+.hero-v2 .hero-copy{max-width:550px;font-size:16px;line-height:1.75}
+.hero-visual{width:100%;height:480px;max-width:560px;justify-self:center;transform:none;margin:0}
+.hero-bottom.container{width:min(1200px,calc(100% - 64px));margin:0 auto;padding:0 0 24px}
+.section-v2{padding:96px 0}
+.section-v2 .section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:60px}
+.service-grid-v2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.service-card-v2,.service-card-feature{min-width:0}
+@media(max-width:900px){
+ .site-header{height:70px;padding:0 24px}
+ .site-header .nav{display:none}
+ .menu-toggle{display:block}
+ .hero-v2{padding-top:0}
+ .hero-v2-layout.container{width:calc(100% - 48px);grid-template-columns:1fr;gap:0;min-height:0}
+ .hero-v2-copy{padding:58px 0 0;max-width:720px}
+ .hero-v2 h1{font-size:clamp(46px,8vw,66px);max-width:680px}
+ .hero-visual{height:390px;max-width:520px;margin:4px auto 0}
+ .hero-bottom.container{width:calc(100% - 48px);display:flex;flex-direction:column;gap:8px}
+ .section-v2 .section-heading{display:block}
+ .section-v2 .section-heading>p{margin-top:20px}
+ .service-grid-v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .container,.hero-v2-layout.container,.hero-bottom.container{width:calc(100% - 40px)}
+ .site-header{height:68px;padding:0 20px}
+ .hero-v2-copy{padding-top:42px}
+ .hero-v2 .eyebrow{font-size:9px;letter-spacing:.11em;line-height:1.6;margin-bottom:18px}
+ .hero-v2 h1{font-size:clamp(40px,10.8vw,52px);line-height:1.07;max-width:100%;letter-spacing:-.055em;margin-bottom:18px}
+ .hero-v2 .hero-copy{font-size:14px;line-height:1.7;max-width:100%}
+ .hero-v2 .hero-actions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px}
+ .hero-assurance{display:grid;grid-template-columns:1fr;gap:9px;margin-top:22px}
+ .hero-visual{height:300px;max-width:360px;width:100%;margin:10px auto 0;transform:none}
+ .visual-glow{width:240px;height:240px}
+ .orbit-a{width:310px;height:195px}
+ .orbit-b{width:230px;height:265px}
+ .visual-core{width:125px;height:125px}
+ .visual-node{min-width:108px;padding:8px 9px;grid-template-columns:18px 1fr;column-gap:6px}
+ .visual-node b,.visual-node small{font-size:7px}
+ .node-left{left:0}.node-right{right:0}.node-top{top:0}.node-bottom{bottom:0}
+ .visual-caption{display:none}
+ .hero-bottom.container{font-size:7px;letter-spacing:.08em;padding-bottom:18px}
+ .section-v2{padding:58px 0}
+ .section-v2 .section-heading h2{font-size:34px;line-height:1.14}
+ .service-grid-v2{grid-template-columns:1fr;gap:12px}
+ .service-card-v2{min-height:250px}
+ .service-card-feature{min-height:220px}
+ .audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
