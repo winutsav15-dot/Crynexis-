@@ -568,3 +568,8 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
  .hero-bottom.container{width:calc(100% - 40px)}
 }
 @media(max-width:390px){.hero-v2-layout.container{width:calc(100% - 32px)}.hero-v2 h1{font-size:37px}.hero-visual{height:290px}}
+
+/* Centered globe asset used by the approved CYRNEXIS hero */
+.hero-visual{display:flex;align-items:center;justify-content:center;width:min(100%,900px);max-width:900px;height:auto;aspect-ratio:1000/680;margin:0 auto}
+.hero-globe{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 35px rgba(0,190,255,.14))}
+@media(max-width:700px){.hero-visual{width:100%;max-width:560px;height:auto;aspect-ratio:1000/680;margin:0 auto}.hero-globe{width:100%;height:100%}}
